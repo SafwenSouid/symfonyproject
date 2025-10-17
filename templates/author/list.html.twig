@@ -1,0 +1,38 @@
+{% if list is defined %}
+{% set nb=0 %}
+{% if list is empty %}
+    <h2>Tableau vide</h2>
+{% else %}
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+            {#    <th>Picture</th>#}
+                <th>Username</th>
+                <th>Email</th>
+             {#   <th>Nb books</th>#}
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for author in list %}
+           {# {% set nb=nb+author.nb_books %}  #}
+                <tr>
+                    <td>{{ author.id }}</td>
+                 {#   <td>
+                        <img src="{{ author.picture }}" alt="{{ author.username }}" width="80">
+                    </td>#}
+                    <td>{{ author.username }}</td>
+                    <td>{{ author.email }}</td>
+                  {#  <td>{{ author.nb_books }}</td> #}
+                    <td><a href="">details</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% else %}
+<h2>tableau non définie</h2>
+{% endif %}
+<h2>Le nombre d'auteur est {{list|length}} </h2>
+<h2>Le nombre de livres est {{nb}} </h2>

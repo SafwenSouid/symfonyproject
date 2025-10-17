@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Book{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Edit Book - {{ book.title }}</h1>
+    {{ form_start(form) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.publication_date) }}
+        {{ form_row(form.enabled) }}
+        {{ form_row(form.Author) }}
+        <button class="btn btn-success mt-3">Update Book</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
